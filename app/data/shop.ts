@@ -7,6 +7,8 @@ export const shop = {
   // Must match the Google Business Profile exactly.
   name: 'CV Auto Repair',
   legalName: 'CV Auto Repair Inc.',
+  // The name on the shop's sign. Search engines read it as another name for the same business.
+  alternateName: 'CV Mufflers',
   phoneDisplay: '(872) 267-7100',
   phoneHref: 'tel:+18722677100',
   street: '5300 S Western Ave',

@@ -15,7 +15,9 @@
     "build:live": "npm run check:launch && VITE_SITE_MODE=live npm run build",
     "check:launch": "node scripts/check-launch.mjs",
     "preview": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy --project-name cv-auto-repair --branch main"
+    "deploy": "node scripts/deploy.mjs",
+    "deploy:preview": "node scripts/deploy.mjs preview",
+    "deploy:live": "node scripts/deploy.mjs live"
   },
   "dependencies": {
     "@react-router/node": "^8.5.5",

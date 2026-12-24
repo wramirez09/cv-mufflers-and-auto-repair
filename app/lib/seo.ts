@@ -18,6 +18,7 @@ const schema = {
   '@id': `${siteUrl}/#shop`,
   name: shop.name,
   legalName: shop.legalName,
+  alternateName: shop.alternateName,
   url: pageUrl('en'),
   image: `${siteUrl}/og.jpg`,
   telephone: '+1-872-267-7100',

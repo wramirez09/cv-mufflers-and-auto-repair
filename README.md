@@ -35,12 +35,16 @@ Yellow is for the fence prices, the exhaust part names and the big call button. 
 ## Deploy to Cloudflare Pages
 
     npx wrangler login
-    npm run deploy
+    npm run deploy:preview   # hidden from search engines, with the "Design preview" bar
+    npm run deploy:live      # the real site
 
-This builds in preview mode and uploads to the `cv-auto-repair` project: https://cv-auto-repair.pages.dev.
-Pushing to GitHub does not deploy. The project takes direct uploads.
+Both upload to the `cv-auto-repair` project: https://cv-auto-repair.pages.dev. Pushing to GitHub does not deploy.
 
-To launch, run `npm run build:live`, then `npx wrangler pages deploy --project-name cv-auto-repair --branch main`.
+- `deploy:live` runs the launch check first and refuses to publish a build that is hidden from search engines.
+- `deploy:preview` never replaces the live site. After launch it publishes to https://preview.cv-auto-repair.pages.dev instead.
+- Add `-- --dry-run` to either one to build and check without publishing.
+
+After launch, use `deploy:live` for every change, including a price.
 To record call, directions and language taps on the live site, set `VITE_GA_ID` to the GA4 measurement ID (see `.env.example`).
 
 ## Before launch
