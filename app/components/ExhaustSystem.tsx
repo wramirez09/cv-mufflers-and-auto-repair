@@ -42,7 +42,8 @@ export function ExhaustSystem({ lang }: { lang: Lang }) {
       <div className="system-foot">
         <figure className="work">
           <div className="shot">
-            <Picture photo={photos.flexPipe} alt={t.photoAlt} sizes="(min-width: 960px) 42vw, 90vw" />
+            {/* Drawn wider than its frame, because it is cropped and drifts on scroll. */}
+            <Picture photo={photos.flexPipe} alt={t.photoAlt} sizes="(min-width: 960px) 45vw, 147vw" />
           </div>
           <figcaption>{t.photoCaption}</figcaption>
         </figure>

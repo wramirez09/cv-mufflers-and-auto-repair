@@ -10,6 +10,7 @@ const photos = {
   sign: { file: 'shop-sign', widths: [480, 800, 1275] },
 };
 const formats = ['avif', 'webp', 'jpg'];
+const quality = { avif: 68, webp: 86, jpg: 86 };
 
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 const source = (photo) => path(`../app/assets/${photo.file}.jpg`);
@@ -34,7 +35,7 @@ for (const [name, photo] of Object.entries(photos)) {
       const file = `${photo.file}-${w}.${format}`;
       const id = `${name}_${w}_${format}`;
       const size = { width: w, height: Math.round((w * height) / width) };
-      await sharp(source(photo)).resize(size).toFormat(format).toFile(`${outDir}/${file}`);
+      await sharp(source(photo)).resize(size).toFormat(format, { quality: quality[format] }).toFile(`${outDir}/${file}`);
       imports.push(`import ${id} from './${file}';`);
       items.push(`\${${id}} ${w}w`);
     }
