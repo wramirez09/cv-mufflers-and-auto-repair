@@ -9,6 +9,7 @@ export const copy = {
     nav: { exhaust: 'Exhaust', prices: 'Prices', repairs: 'Other repairs', visit: 'Visit' },
     navLabel: 'Main',
     switchTo: 'Español',
+    languageLabel: 'Language',
     call: 'Call',
     directions: 'Get directions',
     hero: {
@@ -97,6 +98,7 @@ export const copy = {
     nav: { exhaust: 'Escapes', prices: 'Precios', repairs: 'Otros arreglos', visit: 'Visítenos' },
     navLabel: 'Principal',
     switchTo: 'English',
+    languageLabel: 'Idioma',
     call: 'Llamar',
     directions: 'Cómo llegar',
     hero: {

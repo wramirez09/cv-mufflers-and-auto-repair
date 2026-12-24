@@ -25,11 +25,19 @@ export function DirectionsLink({ lang, place, className }: TapProps) {
 }
 
 /** A plain link, so the other language loads as its own prerendered page and starts at the top. */
-export function LanguageLink({ lang, place, className }: TapProps) {
+export function LanguageLink({ lang, place, className, short = false }: TapProps & { short?: boolean }) {
   const other = lang === 'en' ? 'es' : 'en';
   return (
-    <a className={className} href={homePath[other]} lang={other} hrefLang={other} data-track="language_switch" data-place={place}>
-      {copy[lang].switchTo}
+    <a
+      className={className}
+      href={homePath[other]}
+      lang={other}
+      hrefLang={other}
+      aria-label={short ? copy[lang].switchTo : undefined}
+      data-track="language_switch"
+      data-place={place}
+    >
+      {short ? other.toUpperCase() : copy[lang].switchTo}
     </a>
   );
 }
