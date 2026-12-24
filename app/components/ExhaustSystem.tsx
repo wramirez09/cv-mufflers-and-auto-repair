@@ -43,7 +43,8 @@ export function ExhaustSystem({ lang }: { lang: Lang }) {
         <figure className="work">
           <div className="shot">
             {/* Drawn wider than its frame, because it is cropped and drifts on scroll. */}
-            <Picture photo={photos.flexPipe} alt={t.photoAlt} sizes="(min-width: 960px) 45vw, 147vw" />
+            <Picture photo={photos.flexPipe} alt={t.photoAlt} sizes="(min-width: 960px) 51vw, 166vw" />
+            <span className="shop-name">CV Mufflers &amp; Auto Repair</span>
           </div>
           <figcaption>{t.photoCaption}</figcaption>
         </figure>
@@ -55,7 +56,9 @@ export function ExhaustSystem({ lang }: { lang: Lang }) {
           <div>
             <h3>{t.unsureTitle}</h3>
             <p>{t.unsure}</p>
+            <CallLink lang={lang} place="exhaust" className="big-call" />
           </div>
+          {/* Phones show this button on the photo. Wide screens show the big button above instead, and the shop's name on the photo. */}
           <CallLink lang={lang} place="exhaust" className="button button-white" />
         </div>
       </div>

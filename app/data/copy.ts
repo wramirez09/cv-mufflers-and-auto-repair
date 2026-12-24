@@ -55,7 +55,7 @@ export const copy = {
       carousel: 'Customer reviews from Google',
       previous: 'Previous review',
       next: 'Next review',
-      chart: '{total} stars, one for each review. {five} are filled in.',
+      stars: 'Rated {average} out of 5 stars on Google',
     },
     fence: {
       heading: 'The prices on our fence',
@@ -143,7 +143,7 @@ export const copy = {
       carousel: 'Reseñas de clientes en Google',
       previous: 'Reseña anterior',
       next: 'Siguiente reseña',
-      chart: '{total} estrellas, una por cada reseña. {five} están llenas.',
+      stars: 'Calificación de {average} de 5 estrellas en Google',
     },
     fence: {
       heading: 'Los precios de nuestra cerca',

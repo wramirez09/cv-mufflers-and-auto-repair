@@ -1,7 +1,7 @@
 import { copy, fill, smallNumbers, type Lang } from '../data/copy';
 import { featuredReviews, reviews, shop } from '../data/shop';
 import { ReviewCarousel } from './ReviewCarousel';
-import { StarChart } from './StarChart';
+import { StarRating } from './StarRating';
 
 export function Reviews({ lang }: { lang: Lang }) {
   const t = copy[lang].proof;
@@ -17,7 +17,7 @@ export function Reviews({ lang }: { lang: Lang }) {
         </p>
         {featuredReviews.length > 0 && <ReviewCarousel lang={lang} />}
       </div>
-      <StarChart lang={lang} />
+      <StarRating lang={lang} />
     </section>
   );
 }

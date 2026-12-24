@@ -8,7 +8,8 @@
   --sign-deep: #a81f25;   /* red text on white buttons */
   --fence: #1b2f6b;       /* fence navy: exhaust line, prices */
   --fence-deep: #0f1d49;  /* pickets, footer */
-  --banner: #ffd21f;      /* banner yellow: prices only */
+  --banner: #ffd21f;      /* banner yellow: prices and the big call button */
+  --gold: #f2a900;        /* the five review stars */
   --ink: #16192b;
   --salt: #e9ecf4;        /* pale ground */
   --steel: #c9cdd9;       /* rules */
@@ -99,7 +100,7 @@ address { font-style: normal; }
 /* The call button sits on the photo. The photo is taller than its frame, so both can drift as you scroll. */
 .work { grid-area: 1 / 1; display: flex; flex-direction: column-reverse; gap: 10px; margin: 0; }
 .shot { position: relative; overflow: clip; aspect-ratio: 760 / 1000; }
-.work img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 124%; object-fit: cover; translate: 0 -9.7%; }
+.work img { position: absolute; top: 0; left: 0; display: block; width: 100%; height: 140%; object-fit: cover; translate: 0 -14.3%; }
 .work figcaption { font-size: 16px; color: #dce1f0; }
 .warning { order: 2; padding: 22px 24px 24px; background: #fff; color: var(--ink); }
 .warning h3 { color: var(--sign); }
@@ -109,15 +110,14 @@ address { font-style: normal; }
 .unsure p { max-width: 17em; }
 .unsure .button { z-index: 1; grid-area: 1 / 1; align-self: end; justify-self: start; margin: 0 0 20px 20px; }
 .unsure h3 { max-width: 5em; font: italic 800 var(--step-2)/0.9 var(--display); letter-spacing: -0.02em; }
+.big-call, .shop-name { display: none; }
 
 /* Reviews */
 .proof { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; padding: 72px var(--gutter); background: var(--salt); }
 .proof-text > p { margin-top: 18px; max-width: 34em; }
 .text-link { display: inline-block; padding: 8px 0; color: var(--fence); font-weight: 600; }
-.stars { display: block; width: 100%; height: auto; }
-.stars pattern path { fill: var(--sign); }
-.stars-mask { fill: var(--salt); }
-.stars .star-line { fill: none; stroke: #7d8397; stroke-width: 1; }
+.stars { order: -1; display: block; width: 100%; height: auto; max-height: 300px; }
+.stars path { fill: var(--gold); transform-box: fill-box; transform-origin: 50% 50%; }
 .carousel { margin-top: 32px; padding-top: 28px; border-top: 2px solid var(--ink); }
 .track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .track::-webkit-scrollbar { display: none; }
@@ -220,13 +220,19 @@ address { font-style: normal; }
   .work { grid-area: 1 / 1 / span 2 / auto; flex-direction: column; }
   .shot { aspect-ratio: 510 / 500; }
   .unsure { --drift: 16px; }
-  .unsure > div { grid-area: 1 / 2; }
-  .unsure .button { grid-area: 1 / 1 / span 2 / auto; margin: 0 0 59px 24px; }
+  .unsure > div { grid-area: 1 / 2; display: flex; flex-direction: column; }
+  .big-call { display: flex; flex: 1 1 auto; align-items: center; justify-content: center; min-height: 104px; max-height: 160px; margin-top: 28px; padding: 0 16px; border-radius: 4px; background: var(--banner); color: var(--ink); font: italic 800 clamp(42px, 4.6vw, 84px)/1 var(--display); text-decoration: none; white-space: nowrap; transition: background-color 0.2s, transform 0.2s var(--ease); }
+  .big-call:hover { background: #fff; }
+  .big-call:active { transform: translateY(2px); }
+  .unsure .button { display: none; }
+  .shop-name { display: block; position: absolute; left: 24px; bottom: 24px; padding: 13px 22px 15px; border-radius: 4px; background: #fff; color: var(--sign-deep); font: italic 800 clamp(24px, 2.4vw, 34px)/1 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
   .unsure h3 { max-width: none; font: italic 800 var(--step-3)/0.88 var(--display); letter-spacing: -0.02em; }
   .unsure p { max-width: none; margin-top: 16px; font-size: 22px; }
   .warning { grid-area: 2 / 2; padding: 28px 32px 30px; }
 
-  .proof { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); align-items: center; gap: 72px; padding-block: 112px; }
+  .proof { gap: 64px; padding-block: 112px; }
+  .proof-text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); grid-template-rows: auto auto 1fr; column-gap: 72px; }
+  .carousel { grid-area: 1 / 2 / span 3 / auto; margin-top: 0; }
 
   .fence-head { grid-template-columns: 1fr auto; align-items: end; padding-top: 96px; }
   .pickets { grid-template-columns: 7fr 5fr; gap: 28px; padding-block: 48px 88px; }
@@ -256,7 +262,8 @@ address { font-style: normal; }
   /* Parallax: the photo drifts slower than the page, the call button and services panel faster. */
   @supports (animation-timeline: view()) {
     .work img { animation: photo-drift linear both; animation-timeline: view(); }
-    .unsure .button, .panel { animation: panel-drift linear both; animation-timeline: view(); }
+    .unsure .button, .shop-name, .panel { animation: panel-drift linear both; animation-timeline: view(); }
+    .shop-name { animation-name: name-drift; }
   }
 
   /* The hanger swings and the clamp rattles. */
@@ -339,23 +346,11 @@ address { font-style: normal; }
   @keyframes noise-rumble { 50% { transform: scale(1.03, 1.06); } }
 
   /* Stars fill row by row once the chart is in view. */
-  .stars[data-stars="wait"] .stars-full { visibility: hidden; }
-  .stars[data-stars="in"] .stars-full rect { animation: star-fill 0.18s steps(25) calc(var(--row, 0) * 0.18s) both; }
-  .stars[data-stars="in"] .stars-full rect:nth-child(13) { animation-timing-function: steps(21); }
-  .stars-full rect:nth-child(2) { --row: 1; }
-  .stars-full rect:nth-child(3) { --row: 2; }
-  .stars-full rect:nth-child(4) { --row: 3; }
-  .stars-full rect:nth-child(5) { --row: 4; }
-  .stars-full rect:nth-child(6) { --row: 5; }
-  .stars-full rect:nth-child(7) { --row: 6; }
-  .stars-full rect:nth-child(8) { --row: 7; }
-  .stars-full rect:nth-child(9) { --row: 8; }
-  .stars-full rect:nth-child(10) { --row: 9; }
-  .stars-full rect:nth-child(11) { --row: 10; }
-  .stars-full rect:nth-child(12) { --row: 11; }
-  .stars-full rect:nth-child(13) { --row: 12; }
-  @keyframes star-fill { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-  @keyframes photo-drift { from { translate: 0 -19.3%; } to { translate: 0 0; } }
+  .stars[data-stars="wait"] path { visibility: hidden; }
+  .stars[data-stars="in"] { animation: star-sweep 1.8s cubic-bezier(0.45, 0.1, 0.4, 1) 0.15s both; }
+  @keyframes star-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes photo-drift { from { translate: 0 -28.5%; } to { translate: 0 0; } }
+  @keyframes name-drift { from { translate: 0 0; } to { translate: 0 -15vw; } }
   @keyframes panel-drift { from { translate: 0 var(--drift); } to { translate: 0 calc(var(--drift) * -1); } }
 
   /* The fence rises at the middle of the screen. Until then the banners are see-through, not hidden, so screen readers still find the prices. */
@@ -384,5 +379,5 @@ address { font-style: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .button, .body { transition: none; }
+  .button, .body, .big-call { transition: none; }
 }

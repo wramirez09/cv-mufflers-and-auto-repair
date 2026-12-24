@@ -30,7 +30,7 @@ Builds are in preview mode by default. A preview shows a "Design preview" bar on
 | The exhaust drawing | `app/components/ExhaustPart.tsx` |
 | Photos | `app/assets/` |
 
-Yellow is for the fence prices only.
+Yellow is for the fence prices and the big call button. Gold is for the review stars.
 
 ## Deploy to Cloudflare Pages
 
