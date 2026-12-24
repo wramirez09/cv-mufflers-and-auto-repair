@@ -1,0 +1,14 @@
+/* Additions to the approved design: the preview notice, the 404 page and one header fix. */
+.preview-bar { padding: 8px var(--gutter); background: var(--fence-deep); color: #fff; font-size: 15px; line-height: 1.4; text-align: center; text-wrap: balance; }
+
+.not-found { display: grid; align-content: center; gap: 56px; min-height: 100svh; padding: 48px var(--gutter); background: var(--sign); color: #fff; }
+.not-found h1, .not-found h2 { margin-bottom: 24px; font-size: var(--step-2); }
+
+/* Just above 960px the full wordmark and menu are wider than the page, by more in Spanish.
+   There the wordmark shortens to "CV Mufflers", as it already does on phones. */
+@media (min-width: 960px) and (max-width: 979px) {
+  .wordmark span { display: none; }
+}
+@media (min-width: 960px) and (max-width: 1063px) {
+  .wordmark:lang(es) span { display: none; }
+}
